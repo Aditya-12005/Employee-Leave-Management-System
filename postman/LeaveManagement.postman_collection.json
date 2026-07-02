@@ -1,0 +1,841 @@
+{
+  "info": {
+    "name": "Employee Leave Management System",
+    "description": "Complete API collection for the Employee Leave Management System.\n\n**How to use:**\n1. Import this collection into Postman\n2. Import the `environment.json` file too\n3. Run **Login (Manager)** or **Login (Employee)** first\n4. The JWT token is auto-captured — all other requests use it automatically",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🔐 Authentication",
+      "item": [
+        {
+          "name": "Login (Manager)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const res = pm.response.json();",
+                  "    pm.environment.set('token', res.token);",
+                  "    pm.environment.set('employeeId', res.employeeId);",
+                  "    pm.environment.set('role', res.role);",
+                  "    console.log('✅ Token saved. Role:', res.role);",
+                  "    pm.test('Login successful', () => pm.expect(res.token).to.be.a('string'));",
+                  "    pm.test('Role is MANAGER', () => pm.expect(res.role).to.eql('MANAGER'));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"manager@company.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Login as Manager. JWT token is auto-saved to environment."
+          }
+        },
+        {
+          "name": "Login (Employee - Bob)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const res = pm.response.json();",
+                  "    pm.environment.set('token', res.token);",
+                  "    pm.environment.set('employeeId', res.employeeId);",
+                  "    pm.environment.set('role', res.role);",
+                  "    console.log('✅ Token saved. Role:', res.role);",
+                  "    pm.test('Login successful', () => pm.expect(res.token).to.be.a('string'));",
+                  "    pm.test('Role is EMPLOYEE', () => pm.expect(res.role).to.eql('EMPLOYEE'));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"bob@company.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Login as Employee (Bob). JWT token is auto-saved to environment."
+          }
+        },
+        {
+          "name": "Login (Employee - Carol)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const res = pm.response.json();",
+                  "    pm.environment.set('token', res.token);",
+                  "    pm.environment.set('employeeId', res.employeeId);",
+                  "    pm.environment.set('role', res.role);",
+                  "    console.log('✅ Token saved. Role:', res.role);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"carol@company.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login (Invalid Credentials)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Returns 401 for wrong credentials', () => {",
+                  "    pm.expect(pm.response.code).to.eql(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"wrong@company.com\",\n  \"password\": \"wrongpassword\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Test invalid credentials — should return 401"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            },
+            "description": "Logout (stateless — client should delete the token)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 Employees",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has employeeId', () => {",
+                  "    const res = pm.response.json();",
+                  "    pm.expect(res.employeeId).to.be.a('number');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/employees/me",
+              "host": ["{{base_url}}"],
+              "path": ["employees", "me"]
+            },
+            "description": "Get currently logged-in employee's profile"
+          }
+        },
+        {
+          "name": "Get Dashboard Stats",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has stats', () => {",
+                  "    const res = pm.response.json();",
+                  "    pm.expect(res).to.have.any.keys('totalRequests', 'totalEmployees');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/employees/dashboard",
+              "host": ["{{base_url}}"],
+              "path": ["employees", "dashboard"]
+            },
+            "description": "Get dashboard stats. Returns different data for Employee vs Manager."
+          }
+        },
+        {
+          "name": "Get All Employees (Manager only)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Returns paginated list', () => {",
+                  "    const res = pm.response.json();",
+                  "    pm.expect(res.content).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/employees?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["employees"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" },
+                { "key": "search", "value": "", "disabled": true }
+              ]
+            },
+            "description": "⚠️ Manager role required. Supports ?search=name query param."
+          }
+        },
+        {
+          "name": "Search Employees (Manager only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/employees?search=bob&page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["employees"],
+              "query": [
+                { "key": "search", "value": "bob" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Employee by ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/employees/2",
+              "host": ["{{base_url}}"],
+              "path": ["employees", "2"]
+            },
+            "description": "Get employee by ID. Change the ID in the URL as needed."
+          }
+        },
+        {
+          "name": "Get Employee Leave History (Manager only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/employees/2/leaves?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["employees", "2", "leaves"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            },
+            "description": "⚠️ Manager role required. Returns full leave history for employee ID=2."
+          }
+        }
+      ]
+    },
+    {
+      "name": "📋 Leave Management (Employee)",
+      "item": [
+        {
+          "name": "Apply for Leave",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const res = pm.response.json();",
+                  "    pm.environment.set('leaveId', res.leaveId);",
+                  "    console.log('✅ Leave ID saved:', res.leaveId);",
+                  "    pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "    pm.test('Status is PENDING', () => pm.expect(res.status).to.eql('PENDING'));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaveType\": \"CASUAL\",\n  \"startDate\": \"2026-08-01\",\n  \"endDate\": \"2026-08-03\",\n  \"reason\": \"Family function and personal work to attend at home.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves",
+              "host": ["{{base_url}}"],
+              "path": ["leaves"]
+            },
+            "description": "Apply for leave. leaveType options: CASUAL, SICK, EARNED, UNPAID, MATERNITY, PATERNITY"
+          }
+        },
+        {
+          "name": "Apply for Leave (Validation Error)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Returns 400 for invalid data', () => pm.response.to.have.status(400));",
+                  "pm.test('Has validation errors', () => {",
+                  "    const res = pm.response.json();",
+                  "    pm.expect(res.errors).to.be.an('object');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaveType\": null,\n  \"startDate\": null,\n  \"endDate\": null,\n  \"reason\": \"short\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves",
+              "host": ["{{base_url}}"],
+              "path": ["leaves"]
+            },
+            "description": "Test validation — should return 400 with field-level errors"
+          }
+        },
+        {
+          "name": "Get My Leave History",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Is paginated', () => {",
+                  "    const res = pm.response.json();",
+                  "    pm.expect(res.content).to.be.an('array');",
+                  "    pm.expect(res.totalElements).to.be.a('number');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["leaves"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" },
+                { "key": "status", "value": "PENDING", "disabled": true },
+                { "key": "type", "value": "CASUAL", "disabled": true }
+              ]
+            },
+            "description": "Get own leave history. Enable query params to filter by status or type."
+          }
+        },
+        {
+          "name": "Get My Leaves - Filter by Status (PENDING)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves?status=PENDING&page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["leaves"],
+              "query": [
+                { "key": "status", "value": "PENDING" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get My Leaves - Filter by Type (SICK)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves?type=SICK&page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["leaves"],
+              "query": [
+                { "key": "type", "value": "SICK" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Leave by ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves/{{leaveId}}",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "{{leaveId}}"]
+            },
+            "description": "Uses leaveId saved after Apply for Leave. Or change to any ID."
+          }
+        },
+        {
+          "name": "Edit Pending Leave",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaveType\": \"SICK\",\n  \"startDate\": \"2026-08-05\",\n  \"endDate\": \"2026-08-07\",\n  \"reason\": \"Medical treatment and recovery period required by doctor.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves/{{leaveId}}",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "{{leaveId}}"]
+            },
+            "description": "Edit a PENDING leave only. Approved/Rejected leaves cannot be edited."
+          }
+        },
+        {
+          "name": "Cancel Pending Leave",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves/{{leaveId}}",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "{{leaveId}}"]
+            },
+            "description": "Cancel a PENDING leave. Returns 204 on success."
+          }
+        }
+      ]
+    },
+    {
+      "name": "✅ Manager Operations",
+      "item": [
+        {
+          "name": "Get All Pending Leaves",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('All results are PENDING', () => {",
+                  "    const res = pm.response.json();",
+                  "    res.content.forEach(leave => {",
+                  "        pm.expect(leave.status).to.eql('PENDING');",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves/pending?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "pending"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" },
+                { "key": "search", "value": "", "disabled": true }
+              ]
+            },
+            "description": "⚠️ Manager role required. Enable ?search=bob to filter by employee name."
+          }
+        },
+        {
+          "name": "Search Pending Leaves by Employee Name",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves/pending?search=bob&page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "pending"],
+              "query": [
+                { "key": "search", "value": "bob" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Approve Leave",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Status changed to APPROVED', () => {",
+                  "    const res = pm.response.json();",
+                  "    pm.expect(res.status).to.eql('APPROVED');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comments\": \"Approved. Enjoy your time off!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves/{{leaveId}}/approve",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "{{leaveId}}", "approve"]
+            },
+            "description": "⚠️ Manager role required. Comments are optional for approval."
+          }
+        },
+        {
+          "name": "Reject Leave",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Status changed to REJECTED', () => {",
+                  "    const res = pm.response.json();",
+                  "    pm.expect(res.status).to.eql('REJECTED');",
+                  "    pm.expect(res.managerComments).to.be.a('string');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comments\": \"Leave rejected due to critical project deadline in the requested period.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves/{{leaveId}}/reject",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "{{leaveId}}", "reject"]
+            },
+            "description": "⚠️ Manager role required. Comments are REQUIRED for rejection."
+          }
+        },
+        {
+          "name": "Reject Leave (Missing Comments - Error Test)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Returns 400 when comments missing', () => {",
+                  "    pm.expect(pm.response.code).to.eql(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comments\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves/{{leaveId}}/reject",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "{{leaveId}}", "reject"]
+            },
+            "description": "Should return 400 — comments are required for rejection"
+          }
+        }
+      ]
+    },
+    {
+      "name": "❌ Error Scenarios",
+      "item": [
+        {
+          "name": "Access Without Token (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Returns 401 Unauthorized', () => pm.response.to.have.status(401));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves",
+              "host": ["{{base_url}}"],
+              "path": ["leaves"]
+            },
+            "description": "No Authorization header — should return 401"
+          }
+        },
+        {
+          "name": "Employee Access Manager Route (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Returns 403 Forbidden', () => pm.response.to.have.status(403));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/employees",
+              "host": ["{{base_url}}"],
+              "path": ["employees"]
+            },
+            "description": "Login as Employee first, then run this. Should return 403 Forbidden."
+          }
+        },
+        {
+          "name": "Get Non-Existent Leave (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Returns 404 Not Found', () => pm.response.to.have.status(404));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves/99999",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "99999"]
+            },
+            "description": "Should return 404 — leave ID 99999 does not exist"
+          }
+        }
+      ]
+    }
+  ]
+}
