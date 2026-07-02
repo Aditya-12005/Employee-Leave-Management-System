@@ -13,7 +13,7 @@
   ],
   "item": [
     {
-      "name": "🔐 Authentication",
+      "name": "Authentication",
       "item": [
         {
           "name": "Login (Manager)",
@@ -27,7 +27,7 @@
                   "    pm.environment.set('token', res.token);",
                   "    pm.environment.set('employeeId', res.employeeId);",
                   "    pm.environment.set('role', res.role);",
-                  "    console.log('✅ Token saved. Role:', res.role);",
+                  "    console.log('Token saved. Role:', res.role);",
                   "    pm.test('Login successful', () => pm.expect(res.token).to.be.a('string'));",
                   "    pm.test('Role is MANAGER', () => pm.expect(res.role).to.eql('MANAGER'));",
                   "}"
@@ -39,7 +39,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -47,8 +50,13 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/login",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             },
             "description": "Login as Manager. JWT token is auto-saved to environment."
           }
@@ -65,7 +73,7 @@
                   "    pm.environment.set('token', res.token);",
                   "    pm.environment.set('employeeId', res.employeeId);",
                   "    pm.environment.set('role', res.role);",
-                  "    console.log('✅ Token saved. Role:', res.role);",
+                  "    console.log('Token saved. Role:', res.role);",
                   "    pm.test('Login successful', () => pm.expect(res.token).to.be.a('string'));",
                   "    pm.test('Role is EMPLOYEE', () => pm.expect(res.role).to.eql('EMPLOYEE'));",
                   "}"
@@ -77,7 +85,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -85,8 +96,13 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/login",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             },
             "description": "Login as Employee (Bob). JWT token is auto-saved to environment."
           }
@@ -103,7 +119,7 @@
                   "    pm.environment.set('token', res.token);",
                   "    pm.environment.set('employeeId', res.employeeId);",
                   "    pm.environment.set('role', res.role);",
-                  "    console.log('✅ Token saved. Role:', res.role);",
+                  "    console.log('Token saved. Role:', res.role);",
                   "}"
                 ],
                 "type": "text/javascript"
@@ -113,7 +129,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -121,8 +140,13 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/login",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
           }
         },
@@ -144,7 +168,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -152,8 +179,13 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/login",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             },
             "description": "Test invalid credentials — should return 401"
           }
@@ -163,14 +195,25 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "POST",
             "header": [],
             "url": {
               "raw": "{{base_url}}/auth/logout",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "logout"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
             },
             "description": "Logout (stateless — client should delete the token)"
           }
@@ -200,14 +243,25 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/employees/me",
-              "host": ["{{base_url}}"],
-              "path": ["employees", "me"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "employees",
+                "me"
+              ]
             },
             "description": "Get currently logged-in employee's profile"
           }
@@ -232,14 +286,25 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/employees/dashboard",
-              "host": ["{{base_url}}"],
-              "path": ["employees", "dashboard"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "employees",
+                "dashboard"
+              ]
             },
             "description": "Get dashboard stats. Returns different data for Employee vs Manager."
           }
@@ -264,21 +329,41 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/employees?page=0&size=10",
-              "host": ["{{base_url}}"],
-              "path": ["employees"],
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "employees"
+              ],
               "query": [
-                { "key": "page", "value": "0" },
-                { "key": "size", "value": "10" },
-                { "key": "search", "value": "", "disabled": true }
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                }
               ]
             },
-            "description": "⚠️ Manager role required. Supports ?search=name query param."
+            "description": "Manager role required. Supports ?search=name query param."
           }
         },
         {
@@ -286,18 +371,37 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/employees?search=bob&page=0&size=10",
-              "host": ["{{base_url}}"],
-              "path": ["employees"],
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "employees"
+              ],
               "query": [
-                { "key": "search", "value": "bob" },
-                { "key": "page", "value": "0" },
-                { "key": "size", "value": "10" }
+                {
+                  "key": "search",
+                  "value": "bob"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
               ]
             }
           }
@@ -307,14 +411,25 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/employees/2",
-              "host": ["{{base_url}}"],
-              "path": ["employees", "2"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "employees",
+                "2"
+              ]
             },
             "description": "Get employee by ID. Change the ID in the URL as needed."
           }
@@ -324,26 +439,44 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/employees/2/leaves?page=0&size=10",
-              "host": ["{{base_url}}"],
-              "path": ["employees", "2", "leaves"],
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "employees",
+                "2",
+                "leaves"
+              ],
               "query": [
-                { "key": "page", "value": "0" },
-                { "key": "size", "value": "10" }
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
               ]
             },
-            "description": "⚠️ Manager role required. Returns full leave history for employee ID=2."
+            "description": "Manager role required. Returns full leave history for employee ID=2."
           }
         }
       ]
     },
     {
-      "name": "📋 Leave Management (Employee)",
+      "name": "Leave Management (Employee)",
       "item": [
         {
           "name": "Apply for Leave",
@@ -355,7 +488,7 @@
                   "if (pm.response.code === 201) {",
                   "    const res = pm.response.json();",
                   "    pm.environment.set('leaveId', res.leaveId);",
-                  "    console.log('✅ Leave ID saved:', res.leaveId);",
+                  "    console.log('Leave ID saved:', res.leaveId);",
                   "    pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
                   "    pm.test('Status is PENDING', () => pm.expect(res.status).to.eql('PENDING'));",
                   "}"
@@ -367,11 +500,20 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -379,8 +521,12 @@
             },
             "url": {
               "raw": "{{base_url}}/leaves",
-              "host": ["{{base_url}}"],
-              "path": ["leaves"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves"
+              ]
             },
             "description": "Apply for leave. leaveType options: CASUAL, SICK, EARNED, UNPAID, MATERNITY, PATERNITY"
           }
@@ -405,11 +551,20 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -417,8 +572,12 @@
             },
             "url": {
               "raw": "{{base_url}}/leaves",
-              "host": ["{{base_url}}"],
-              "path": ["leaves"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves"
+              ]
             },
             "description": "Test validation — should return 400 with field-level errors"
           }
@@ -444,19 +603,43 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/leaves?page=0&size=10",
-              "host": ["{{base_url}}"],
-              "path": ["leaves"],
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves"
+              ],
               "query": [
-                { "key": "page", "value": "0" },
-                { "key": "size", "value": "10" },
-                { "key": "status", "value": "PENDING", "disabled": true },
-                { "key": "type", "value": "CASUAL", "disabled": true }
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "status",
+                  "value": "PENDING",
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "value": "CASUAL",
+                  "disabled": true
+                }
               ]
             },
             "description": "Get own leave history. Enable query params to filter by status or type."
@@ -467,18 +650,37 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/leaves?status=PENDING&page=0&size=10",
-              "host": ["{{base_url}}"],
-              "path": ["leaves"],
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves"
+              ],
               "query": [
-                { "key": "status", "value": "PENDING" },
-                { "key": "page", "value": "0" },
-                { "key": "size", "value": "10" }
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
               ]
             }
           }
@@ -488,18 +690,37 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/leaves?type=SICK&page=0&size=10",
-              "host": ["{{base_url}}"],
-              "path": ["leaves"],
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves"
+              ],
               "query": [
-                { "key": "type", "value": "SICK" },
-                { "key": "page", "value": "0" },
-                { "key": "size", "value": "10" }
+                {
+                  "key": "type",
+                  "value": "SICK"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
               ]
             }
           }
@@ -509,14 +730,25 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/leaves/{{leaveId}}",
-              "host": ["{{base_url}}"],
-              "path": ["leaves", "{{leaveId}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves",
+                "{{leaveId}}"
+              ]
             },
             "description": "Uses leaveId saved after Apply for Leave. Or change to any ID."
           }
@@ -526,11 +758,20 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "PUT",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -538,8 +779,13 @@
             },
             "url": {
               "raw": "{{base_url}}/leaves/{{leaveId}}",
-              "host": ["{{base_url}}"],
-              "path": ["leaves", "{{leaveId}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves",
+                "{{leaveId}}"
+              ]
             },
             "description": "Edit a PENDING leave only. Approved/Rejected leaves cannot be edited."
           }
@@ -560,14 +806,25 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "DELETE",
             "header": [],
             "url": {
               "raw": "{{base_url}}/leaves/{{leaveId}}",
-              "host": ["{{base_url}}"],
-              "path": ["leaves", "{{leaveId}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves",
+                "{{leaveId}}"
+              ]
             },
             "description": "Cancel a PENDING leave. Returns 204 on success."
           }
@@ -575,7 +832,7 @@
       ]
     },
     {
-      "name": "✅ Manager Operations",
+      "name": "Manager Operations",
       "item": [
         {
           "name": "Get All Pending Leaves",
@@ -599,21 +856,42 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/leaves/pending?page=0&size=10",
-              "host": ["{{base_url}}"],
-              "path": ["leaves", "pending"],
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves",
+                "pending"
+              ],
               "query": [
-                { "key": "page", "value": "0" },
-                { "key": "size", "value": "10" },
-                { "key": "search", "value": "", "disabled": true }
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                }
               ]
             },
-            "description": "⚠️ Manager role required. Enable ?search=bob to filter by employee name."
+            "description": "Manager role required. Enable ?search=bob to filter by employee name."
           }
         },
         {
@@ -621,18 +899,38 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/leaves/pending?search=bob&page=0&size=10",
-              "host": ["{{base_url}}"],
-              "path": ["leaves", "pending"],
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves",
+                "pending"
+              ],
               "query": [
-                { "key": "search", "value": "bob" },
-                { "key": "page", "value": "0" },
-                { "key": "size", "value": "10" }
+                {
+                  "key": "search",
+                  "value": "bob"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
               ]
             }
           }
@@ -657,11 +955,20 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "PUT",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -669,10 +976,16 @@
             },
             "url": {
               "raw": "{{base_url}}/leaves/{{leaveId}}/approve",
-              "host": ["{{base_url}}"],
-              "path": ["leaves", "{{leaveId}}", "approve"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves",
+                "{{leaveId}}",
+                "approve"
+              ]
             },
-            "description": "⚠️ Manager role required. Comments are optional for approval."
+            "description": "Manager role required. Comments are optional for approval."
           }
         },
         {
@@ -696,11 +1009,20 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "PUT",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -708,10 +1030,16 @@
             },
             "url": {
               "raw": "{{base_url}}/leaves/{{leaveId}}/reject",
-              "host": ["{{base_url}}"],
-              "path": ["leaves", "{{leaveId}}", "reject"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves",
+                "{{leaveId}}",
+                "reject"
+              ]
             },
-            "description": "⚠️ Manager role required. Comments are REQUIRED for rejection."
+            "description": "Manager role required. Comments are REQUIRED for rejection."
           }
         },
         {
@@ -732,11 +1060,20 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "PUT",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -744,8 +1081,14 @@
             },
             "url": {
               "raw": "{{base_url}}/leaves/{{leaveId}}/reject",
-              "host": ["{{base_url}}"],
-              "path": ["leaves", "{{leaveId}}", "reject"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves",
+                "{{leaveId}}",
+                "reject"
+              ]
             },
             "description": "Should return 400 — comments are required for rejection"
           }
@@ -753,7 +1096,7 @@
       ]
     },
     {
-      "name": "❌ Error Scenarios",
+      "name": "Error Scenarios",
       "item": [
         {
           "name": "Access Without Token (401)",
@@ -773,8 +1116,12 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/leaves",
-              "host": ["{{base_url}}"],
-              "path": ["leaves"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves"
+              ]
             },
             "description": "No Authorization header — should return 401"
           }
@@ -795,14 +1142,24 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/employees",
-              "host": ["{{base_url}}"],
-              "path": ["employees"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "employees"
+              ]
             },
             "description": "Login as Employee first, then run this. Should return 403 Forbidden."
           }
@@ -823,14 +1180,25 @@
           "request": {
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{base_url}}/leaves/99999",
-              "host": ["{{base_url}}"],
-              "path": ["leaves", "99999"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "leaves",
+                "99999"
+              ]
             },
             "description": "Should return 404 — leave ID 99999 does not exist"
           }

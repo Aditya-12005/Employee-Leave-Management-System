@@ -27,7 +27,6 @@ public class AuthController {
     @PostMapping("/logout")
     @Operation(summary = "Logout", description = "Client-side logout — clear the JWT token from storage")
     public ResponseEntity<Void> logout() {
-        // JWT is stateless: logout is handled on the client by deleting the token
         return ResponseEntity.noContent().build();
     }
 }

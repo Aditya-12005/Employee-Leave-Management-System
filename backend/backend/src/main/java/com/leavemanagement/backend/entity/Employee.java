@@ -51,7 +51,6 @@ public class Employee implements UserDetails {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    // ── Spring Security UserDetails ──────────────────────────────────
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
@@ -59,7 +58,7 @@ public class Employee implements UserDetails {
 
     @Override
     public String getUsername() {
-        return email; // email is the login identifier
+        return email; 
     }
 
     @Override public boolean isAccountNonExpired()  { return true; }

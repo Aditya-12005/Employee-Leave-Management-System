@@ -31,8 +31,6 @@ public class LeaveController {
 
     private final LeaveService leaveService;
 
-    // ── Employee endpoints ─────────────────────────────────────────────
-
     @PostMapping
     @Operation(summary = "Apply for leave")
     public ResponseEntity<LeaveResponse> apply(
@@ -79,8 +77,6 @@ public class LeaveController {
         leaveService.cancel(id, userDetails.getUsername());
         return ResponseEntity.noContent().build();
     }
-
-    // ── Manager endpoints ──────────────────────────────────────────────
 
     @GetMapping("/pending")
     @PreAuthorize("hasRole('MANAGER')")

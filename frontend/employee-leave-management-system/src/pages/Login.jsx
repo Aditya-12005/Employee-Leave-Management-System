@@ -1,123 +1,94 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../hooks/useAuth";
-// import LoadingSpinner from "../components/common/LoadingSpinner";
-import "./Login.css";
+import React, { useState, useContext, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
+import { Input } from '../components/Input';
+import { Button } from '../components/Button';
+import toast from 'react-hot-toast';
+import './Login.css';
 
-function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [errors, setErrors] = useState({});
-  const [serverError, setServerError] = useState("");
-  const [loading, setLoading] = useState(false);
+export const Login = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const validate = () => {
-    const newErrors = {};
+  const from = location.state?.from?.pathname || "/";
 
-    if (!email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      newErrors.email = "Enter a valid email address";
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate(from, { replace: true });
     }
-
-    if (!password) {
-      newErrors.password = "Password is required";
-    } else if (password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  }, [isAuthenticated, navigate, from]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setServerError("");
+    if (!email || !password) {
+      toast.error('Please enter both email and password');
+      return;
+    }
 
-    if (!validate()) return;
+    setIsSubmitting(true);
+    const result = await login(email, password);
+    setIsSubmitting(false);
 
-    setLoading(true);
-    try {
-      const user = await login(email.trim(), password);
-
-      if (user.role === "MANAGER") {
-        navigate("/manager/dashboard");
-      } else {
-        navigate("/employee/dashboard");
-      }
-    } catch (err) {
-      const message =
-        err?.response?.data?.message ||
-        (err?.response?.status === 401
-          ? "Invalid email or password"
-          : "Something went wrong. Please try again.");
-      setServerError(message);
-    } finally {
-      setLoading(false);
+    if (result.success) {
+      toast.success('Login successful');
+      navigate(from, { replace: true });
+    } else {
+      toast.error(result.message);
     }
   };
 
   return (
-    <div className="login-page">
-      <div className="login-card">
-        <h1 className="login-title">Leave Management System</h1>
-        <p className="login-subtitle">Sign in to continue</p>
-
-        {serverError && (
-          <div className="login-error" role="alert">
-            {serverError}
+    <div className="login-container">
+      <div className="login-card-wrapper gradient-border">
+        <div className="login-card">
+          <div className="login-header">
+            <div className="logo-icon-lg">L</div>
+            <h1 className="login-title gradient-text">Employee Leave Management System</h1>
+            <p className="login-subtitle">Sign in to manage your time off</p>
           </div>
-        )}
 
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="form-group">
-            <label htmlFor="email">Email</label>
-            <input
-              id="email"
+          <form className="login-form" onSubmit={handleSubmit}>
+            <Input
+              label="Email Address"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@company.com"
-              aria-invalid={!!errors.email}
-              aria-describedby={errors.email ? "email-error" : undefined}
-              disabled={loading}
+              placeholder="name@company.com"
+              required
             />
-            {errors.email && (
-              <span id="email-error" className="field-error">
-                {errors.email}
-              </span>
-            )}
-          </div>
 
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              id="password"
+            <Input
+              label="Password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              aria-invalid={!!errors.password}
-              aria-describedby={errors.password ? "password-error" : undefined}
-              disabled={loading}
+              placeholder="••••••••"
+              required
             />
-            {errors.password && (
-              <span id="password-error" className="field-error">
-                {errors.password}
-              </span>
-            )}
-          </div>
 
-          <button type="submit" className="login-button" disabled={loading}>
-            {/* {loading ? <LoadingSpinner size="small" /> : "Login"} */ "Login"}
-          </button>
-        </form>
+            <Button
+              type="submit"
+              className="login-btn"
+              isLoading={isSubmitting}
+            >
+              Sign In
+            </Button>
+          </form>
+
+          <div className="login-footer">
+            <p className="text-muted" style={{ marginBottom: '8px', fontSize: '14px' }}>Demo Credentials:</p>
+            <div className="demo-creds">
+              <span>Manager: manager@company.com / password123</span>
+              <span>Employee: bob@company.com / password123</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
-}
-
-export default Login;
+};
